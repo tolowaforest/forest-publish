@@ -1,0 +1,577 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex,nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#262B30">
+<title>The Ring, Decoded</title>
+<style>
+  :root{
+    --blue-dark:#3B5F7A; --blue-mid:#6B8FA8; --blue-light:#B5CAD6; --blue-pale:#E8EFF3;
+    --brown-dark:#7A6148; --brown-mid:#A0856A; --brown-pale:#F0EAE2;
+    --yellow-dark:#B89240; --yellow-pale:#F7F0DC;
+    --char-dark:#262B30; --char-mid:#3A4149; --char-light:#545D66; --char-pale:#8A9099;
+    --white:#FFFFFF; --off:#F4F2EE;
+    --spinel:#4F7A5E; --tourmaline:#C4707F; --peridot:#8DA84A; --opal:#DDE6E3;
+  }
+  *{box-sizing:border-box; -webkit-tap-highlight-color:transparent;}
+  html{-webkit-text-size-adjust:100%;}
+  body{
+    margin:0; background:var(--off); color:var(--char-dark);
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,system-ui,sans-serif;
+    font-size:16px; line-height:1.6;
+  }
+  .wrap{max-width:560px; margin:0 auto; background:var(--white);
+    box-shadow:0 0 0 1px rgba(38,43,48,.06);}
+
+  /* ---------- hero ---------- */
+  .hero{background:var(--char-dark); color:var(--white); padding:30px 22px 26px;}
+  .eyebrow{font-size:11px; letter-spacing:2.4px; text-transform:uppercase;
+    color:var(--blue-light); margin:0 0 10px;}
+  .hero h1{font-family:Georgia,"Times New Roman",serif; font-weight:400;
+    font-size:34px; line-height:1.1; margin:0 0 4px; letter-spacing:-.4px;}
+  .hero h1 em{font-style:italic; color:var(--blue-light);}
+  .hero p{margin:12px 0 0; font-size:14.5px; line-height:1.6; color:#D8DEE3;}
+  .chips{display:flex; flex-wrap:wrap; gap:7px; margin-top:18px;}
+  .chip{font-size:11px; letter-spacing:1.1px; text-transform:uppercase;
+    border:1px solid rgba(181,202,214,.42); color:var(--blue-light);
+    padding:5px 10px; border-radius:2px;}
+  .chip.hot{background:var(--yellow-dark); border-color:var(--yellow-dark); color:var(--char-dark); font-weight:600;}
+
+  /* ---------- nav ---------- */
+  nav{position:sticky; top:0; z-index:20; background:rgba(255,255,255,.96);
+    backdrop-filter:saturate(180%) blur(12px);
+    border-bottom:1px solid var(--blue-pale); padding:9px 0;}
+  .navscroll{display:flex; gap:6px; overflow-x:auto; padding:0 22px;
+    scrollbar-width:none; -webkit-overflow-scrolling:touch;}
+  .navscroll::-webkit-scrollbar{display:none;}
+  .navscroll a{flex:0 0 auto; font-size:11.5px; letter-spacing:.9px; text-transform:uppercase;
+    color:var(--char-light); text-decoration:none; padding:7px 11px;
+    border:1px solid var(--blue-pale); border-radius:2px; background:var(--white);}
+  .navscroll a:active{background:var(--blue-pale); color:var(--blue-dark);}
+
+  /* ---------- sections ---------- */
+  section{padding:34px 22px; border-bottom:1px solid var(--blue-pale); scroll-margin-top:52px;}
+  .num{font-size:10.5px; letter-spacing:2.2px; text-transform:uppercase;
+    color:var(--brown-dark); margin:0 0 7px; font-weight:600;}
+  h2{font-family:Georgia,serif; font-weight:400; font-size:25px; line-height:1.18;
+    color:var(--blue-dark); margin:0 0 6px; letter-spacing:-.2px;}
+  .lede{margin:0 0 20px; color:var(--char-mid); font-size:15px;}
+  p{margin:0 0 14px;}
+
+  /* ---------- requirement cards ---------- */
+  .req{display:flex; gap:13px; align-items:flex-start; padding:13px 0;
+    border-bottom:1px solid var(--off);}
+  .req:last-child{border-bottom:0;}
+  .req .ic{flex:0 0 34px; height:34px; border-radius:50%; background:var(--blue-pale);
+    display:flex; align-items:center; justify-content:center;}
+  .req b{display:block; font-size:15px; color:var(--char-dark); margin-bottom:1px;}
+  .req span{font-size:13.5px; color:var(--char-light); line-height:1.5;}
+
+  /* ---------- figure ---------- */
+  figure{margin:0 0 18px; background:var(--off); border:1px solid var(--blue-pale);
+    padding:16px 12px 12px; text-align:center;}
+  figure svg{max-width:100%; height:auto; display:block; margin:0 auto;}
+  figcaption{font-size:12px; color:var(--char-light); margin-top:11px;
+    line-height:1.5; padding:0 6px; text-align:left;}
+
+  /* ---------- stone cards ---------- */
+  .stones{display:grid; grid-template-columns:1fr 1fr; gap:11px;}
+  .stone{border:1px solid var(--blue-pale); padding:13px; background:var(--white);}
+  .stone.win{border-color:var(--spinel); border-width:1.5px;}
+  .stone.warn{background:var(--yellow-pale); border-color:#E2CC94;}
+  .stone .sname{font-size:14.5px; font-weight:600; margin:9px 0 1px;}
+  .stone .smonth{font-size:10.5px; letter-spacing:1.3px; text-transform:uppercase;
+    color:var(--char-pale);}
+  .stone .shard{font-size:12.5px; color:var(--char-mid); margin-top:6px;}
+  .stone .verdict{font-size:11px; letter-spacing:.7px; text-transform:uppercase;
+    font-weight:600; margin-top:9px;}
+  .v-yes{color:var(--spinel);} .v-no{color:var(--brown-dark);}
+
+  /* ---------- callouts ---------- */
+  .note{background:var(--brown-pale); border-left:3px solid var(--brown-dark);
+    padding:14px 16px; font-size:14px; color:var(--char-mid); margin:18px 0 0;}
+  .flag{background:var(--yellow-pale); border-left:3px solid var(--yellow-dark);
+    padding:14px 16px; font-size:14px; color:var(--char-mid); margin:18px 0 0;}
+  .note b,.flag b{color:var(--char-dark);}
+
+  /* ---------- layout picker ---------- */
+  .opt{border:1.5px solid var(--blue-pale); background:var(--white);
+    padding:0; margin-bottom:13px; width:100%; text-align:left;
+    font:inherit; color:inherit; cursor:pointer; display:block;
+    transition:border-color .15s, background .15s;}
+  .opt:focus-visible{outline:3px solid var(--blue-mid); outline-offset:2px;}
+  .opt[aria-pressed="true"]{border-color:var(--blue-dark); background:var(--blue-pale);}
+  .opt-top{display:flex; align-items:center; gap:13px; padding:14px 15px 10px;}
+  .opt-top svg{flex:0 0 76px;}
+  .opt-ttl{font-size:16px; font-weight:600; color:var(--blue-dark); margin:0;}
+  .opt-tag{font-size:10.5px; letter-spacing:1.2px; text-transform:uppercase;
+    color:var(--brown-dark); font-weight:600; display:block; margin-top:2px;}
+  .opt-body{padding:0 15px 14px; font-size:13.5px; color:var(--char-mid); line-height:1.55;}
+  .opt-cost{display:table; margin-top:12px; font-size:11px; letter-spacing:1px;
+    text-transform:uppercase; background:var(--char-dark); color:var(--white); padding:5px 10px;}
+  .picked{font-size:13px; color:var(--char-light); margin:0 0 16px; min-height:20px;}
+  .picked b{color:var(--blue-dark);}
+
+  /* ---------- nos ---------- */
+  .no{display:flex; gap:11px; align-items:flex-start; padding:11px 0;
+    border-bottom:1px solid var(--off); font-size:14.5px;}
+  .no:last-child{border-bottom:0;}
+  .no .x{flex:0 0 20px; color:var(--brown-dark); font-weight:700; font-size:17px; line-height:1.35;}
+  .no b{color:var(--char-dark);} .no span{color:var(--char-light); font-size:13.5px;}
+
+  /* ---------- budget ---------- */
+  table{width:100%; border-collapse:collapse; font-size:14px; margin-top:6px;}
+  td{padding:9px 4px; border-bottom:1px solid var(--blue-pale); vertical-align:top;}
+  td.n{text-align:right; white-space:nowrap; font-variant-numeric:tabular-nums; width:74px;}
+  thead td{font-size:10.5px; letter-spacing:1.2px; text-transform:uppercase;
+    color:var(--char-pale); border-bottom:1.5px solid var(--blue-dark); font-weight:600;}
+  tr.tot td{font-weight:700; background:var(--blue-pale); border-bottom:0; color:var(--blue-dark);}
+  .est{color:var(--char-pale); font-style:italic; font-size:12.5px;}
+
+  /* ---------- checklist ---------- */
+  .ask{display:flex; gap:12px; align-items:flex-start; width:100%; text-align:left;
+    font:inherit; color:inherit; background:var(--white); cursor:pointer;
+    border:0; border-bottom:1px solid var(--off); padding:14px 2px;}
+  .ask:focus-visible{outline:3px solid var(--blue-mid); outline-offset:-3px;}
+  .box{flex:0 0 21px; height:21px; border:1.5px solid var(--blue-mid); margin-top:1px;
+    display:flex; align-items:center; justify-content:center;}
+  .ask[aria-pressed="true"] .box{background:var(--blue-dark); border-color:var(--blue-dark);}
+  .ask[aria-pressed="true"] .box svg{opacity:1;}
+  .box svg{opacity:0;}
+  .ask[aria-pressed="true"] .asktxt{color:var(--char-pale); text-decoration:line-through;}
+  .asktxt{font-size:14.5px; line-height:1.5;}
+
+  /* ---------- shops ---------- */
+  .shop{display:block; text-decoration:none; color:inherit; padding:15px 0;
+    border-bottom:1px solid var(--off);}
+  .shop:active{background:var(--blue-pale);}
+  .shop b{display:block; font-size:15.5px; color:var(--blue-dark); margin-bottom:2px;}
+  .shop span{font-size:13.5px; color:var(--char-light); line-height:1.5;}
+  .shop .url{font-size:12px; color:var(--brown-dark); letter-spacing:.3px; margin-top:4px; display:block;}
+
+  /* ---------- summary ---------- */
+  .summary{background:var(--blue-dark); color:var(--white); padding:30px 22px;}
+  .summary h2{color:var(--white); font-size:22px; margin-bottom:14px;}
+  .summary p{color:#DCE5EB; font-size:15px; line-height:1.65;}
+  .summary .big{font-family:Georgia,serif; font-size:19px; color:var(--white); line-height:1.5;}
+
+  footer{padding:24px 22px 40px; font-size:11.5px; color:var(--char-pale);
+    line-height:1.6; background:var(--off);}
+  footer b{color:var(--char-light);}
+
+  @media (max-width:380px){
+    .hero h1{font-size:29px;} h2{font-size:22px;}
+    .stones{grid-template-columns:1fr;}
+  }
+  @media (prefers-reduced-motion:reduce){*{transition:none !important;}}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header class="hero">
+  <p class="eyebrow">Engagement ring &middot; buying guide</p>
+  <h1>The Ring,<br><em>Decoded</em></h1>
+  <p>She already told you what she wants. It was scattered across a handful of texts, so here it is in one place, with the prices, the trade-offs, and the two questions that decide everything.</p>
+  <div class="chips">
+    <span class="chip hot">$2,500 to $8,500</span>
+    <span class="chip">6 to 10 weeks</span>
+    <span class="chip">Updated 23 Aug 2026</span>
+  </div>
+</header>
+
+<nav>
+  <div class="navscroll">
+    <a href="#asked">Her brief</a>
+    <a href="#stone">The diamond</a>
+    <a href="#gems">The two stones</a>
+    <a href="#layouts">Layouts</a>
+    <a href="#nos">Hard nos</a>
+    <a href="#budget">Budget</a>
+    <a href="#ask">Ask the jeweler</a>
+    <a href="#shops">Where to buy</a>
+  </div>
+</nav>
+
+<!-- ============ 1 · HER BRIEF ============ -->
+<section id="asked">
+  <p class="num">01 &middot; What she actually said</p>
+  <h2>She gave a tighter brief than she thinks</h2>
+  <p class="lede">Every line below traces back to something she wrote. Nothing here is a guess.</p>
+
+  <div class="req">
+    <div class="ic"><svg width="17" height="21" viewBox="0 0 17 21"><ellipse cx="8.5" cy="10.5" rx="7" ry="9.5" fill="none" stroke="#3B5F7A" stroke-width="1.5"/><path d="M8.5 1v19M1.5 10.5h14" stroke="#6B8FA8" stroke-width=".8"/></svg></div>
+    <div><b>Oval diamond, 1 carat minimum</b><span>Her words, unprompted. She also named the size floor herself.</span></div>
+  </div>
+  <div class="req">
+    <div class="ic"><svg width="18" height="18" viewBox="0 0 18 18"><rect x="3" y="3" width="12" height="12" fill="none" stroke="#7A6148" stroke-width="1.5"/><path d="M3 3l12 12M15 3L3 15" stroke="#7A6148" stroke-width="1.5"/></svg></div>
+    <div><b>Absolutely not a princess cut</b><span>She owned one before. Her verdict was three words long and final.</span></div>
+  </div>
+  <div class="req">
+    <div class="ic"><svg width="20" height="20" viewBox="0 0 20 20"><circle cx="10" cy="10" r="7.5" fill="none" stroke="#8A9099" stroke-width="3.4"/></svg></div>
+    <div><b>Solid platinum band, with heft</b><span>She named the metal and asked for a stronger band. Not a delicate one.</span></div>
+  </div>
+  <div class="req">
+    <div class="ic"><svg width="20" height="20" viewBox="0 0 20 20"><ellipse cx="10" cy="10" rx="4" ry="5.5" fill="#E8EFF3" stroke="#3B5F7A" stroke-width="1.2"/><circle cx="3.4" cy="10" r="2.1" fill="#4F7A5E"/><circle cx="16.6" cy="10" r="2.1" fill="#C4707F"/></svg></div>
+    <div><b>Both birthstones around the oval</b><span>His and hers. She said the reason out loud: protection.</span></div>
+  </div>
+  <div class="req">
+    <div class="ic"><svg width="20" height="20" viewBox="0 0 20 20"><path d="M3 14h14M3 10h9M3 6h5" stroke="#3B5F7A" stroke-width="1.6" stroke-linecap="round"/></svg></div>
+    <div><b>Simpler, not busier</b><span>She rejected the pav&eacute; on her own inspiration photo. Less metalwork, more meaning.</span></div>
+  </div>
+
+  <div class="req">
+    <div class="ic"><svg width="22" height="20" viewBox="0 0 22 20"><path d="M5.6 4.5 L5.6 15.5 A 5.5 5.5 0 0 1 5.6 4.5 Z" fill="#4F7A5E"/><path d="M16.4 4.5 L16.4 15.5 A 5.5 5.5 0 0 0 16.4 4.5 Z" fill="#C4707F"/><ellipse cx="11" cy="10" rx="4.5" ry="6.5" fill="#EEF5F8" stroke="#3B5F7A" stroke-width="1.2"/></svg></div>
+    <div><b>Half moons on either side</b><span>Her latest note, and the most specific thing she has said yet. The diamond stays the hero, the band stays quiet.</span></div>
+  </div>
+
+  <div class="note"><b>The part she buried.</b> She ended with "we haven't even talked about it." That is not a brush-off. That is someone who has thought about this in detail and is pretending she hasn't.</div>
+</section>
+
+<!-- ============ 2 · CENTER STONE ============ -->
+<section id="stone">
+  <p class="num">02 &middot; The center stone</p>
+  <h2>One oval, four numbers</h2>
+  <p class="lede">Hand these specs to any jeweler and you will not get talked in circles.</p>
+
+  <figure>
+    <svg width="300" height="215" viewBox="0 0 300 215" role="img" aria-label="Diagram of an oval diamond showing length to width ratio and the bow-tie shadow zone">
+      <defs>
+        <linearGradient id="dia" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stop-color="#FFFFFF"/><stop offset="1" stop-color="#DCE8EE"/>
+        </linearGradient>
+      </defs>
+      <!-- measure lines -->
+      <path d="M150 22v14M150 179v14" stroke="#A0856A" stroke-width="1"/>
+      <path d="M150 29h0" stroke="#A0856A"/>
+      <path d="M56 107h-14M244 107h14" stroke="#A0856A" stroke-width="1"/>
+      <text x="150" y="16" font-size="10" fill="#7A6148" text-anchor="middle" font-family="system-ui" letter-spacing="1">LENGTH</text>
+      <text x="22" y="111" font-size="10" fill="#7A6148" font-family="system-ui" letter-spacing="1">W</text>
+      <!-- stone -->
+      <ellipse cx="150" cy="107" rx="60" ry="82" fill="url(#dia)" stroke="#3B5F7A" stroke-width="2"/>
+      <ellipse cx="150" cy="107" rx="40" ry="58" fill="none" stroke="#B5CAD6" stroke-width="1"/>
+      <ellipse cx="150" cy="107" rx="20" ry="30" fill="none" stroke="#B5CAD6" stroke-width="1"/>
+      <path d="M150 25v164M110 41l80 132M190 41l-80 132M90 107h120" stroke="#B5CAD6" stroke-width=".8"/>
+      <!-- bowtie zone -->
+      <path d="M112 92 L150 107 L112 122 Z" fill="#545D66" opacity=".28"/>
+      <path d="M188 92 L150 107 L188 122 Z" fill="#545D66" opacity=".28"/>
+      <text x="150" y="207" font-size="10.5" fill="#545D66" text-anchor="middle" font-family="system-ui" letter-spacing=".6">shaded area = the bow-tie</text>
+    </svg>
+    <figcaption><b>Ratio 1.35 to 1.45.</b> Rounder than that and it reads like a squashed circle. Longer and it goes skinny. The shaded bow-tie across the middle is normal in small doses; if it looks like a black bar in the video, walk away.</figcaption>
+  </figure>
+
+  <table>
+    <tbody>
+      <tr><td>Shape</td><td class="n"><b>Oval brilliant</b></td></tr>
+      <tr><td>Weight</td><td class="n"><b>1.20&ndash;1.30 ct</b></td></tr>
+      <tr><td>Grown</td><td class="n"><b>Lab</b></td></tr>
+      <tr><td>Color</td><td class="n"><b>G or better</b></td></tr>
+      <tr><td>Clarity</td><td class="n"><b>VS2&ndash;SI1</b></td></tr>
+      <tr><td>Cut</td><td class="n"><b>Excellent</b></td></tr>
+      <tr><td>Certificate</td><td class="n"><b>IGI / GIA / GCAL</b></td></tr>
+    </tbody>
+  </table>
+
+  <div class="note"><b>Why lab-grown is the whole ballgame here.</b> A natural 1 ct oval at these grades runs about $3,500 to $4,200 before you have paid for a single gram of platinum, and the half moons now need a budget line of their own. Lab-grown buys the same look and leaves room for both the metal and the side stones she asked for. The stone is chemically identical. Nobody at the party will know, and the ones who would know will not ask.</div>
+</section>
+
+<!-- ============ 3 · THE TWO STONES ============ -->
+<section id="gems">
+  <p class="num">03 &middot; The meaning</p>
+  <h2>His stone, her stone, one problem</h2>
+  <p class="lede">August and October both default to soft gems. Both months have a harder official alternate. Take the alternates.</p>
+
+  <div class="stones">
+    <div class="stone win">
+      <svg width="46" height="46" viewBox="0 0 46 46" aria-hidden="true"><circle cx="23" cy="23" r="19" fill="#4F7A5E"/><circle cx="23" cy="23" r="19" fill="none" stroke="#3A4149" stroke-width="1" opacity=".3"/><path d="M23 4v38M4 23h38M10 10l26 26M36 10L10 36" stroke="#FFFFFF" stroke-width=".7" opacity=".38"/><ellipse cx="16.5" cy="15.5" rx="5" ry="3.4" fill="#FFF" opacity=".3" transform="rotate(-32 16.5 15.5)"/></svg>
+      <div class="smonth">August &middot; his</div>
+      <div class="sname">Green spinel</div>
+      <div class="shard">Mohs 8 &middot; no cleavage</div>
+      <div class="verdict v-yes">&#10003; Use this</div>
+    </div>
+
+    <div class="stone win">
+      <svg width="46" height="46" viewBox="0 0 46 46" aria-hidden="true"><circle cx="23" cy="23" r="19" fill="#C4707F"/><circle cx="23" cy="23" r="19" fill="none" stroke="#3A4149" stroke-width="1" opacity=".3"/><path d="M23 4v38M4 23h38M10 10l26 26M36 10L10 36" stroke="#FFFFFF" stroke-width=".7" opacity=".4"/><ellipse cx="16.5" cy="15.5" rx="5" ry="3.4" fill="#FFF" opacity=".34" transform="rotate(-32 16.5 15.5)"/></svg>
+      <div class="smonth">October &middot; hers</div>
+      <div class="sname">Pink tourmaline</div>
+      <div class="shard">Mohs 7&ndash;7.5</div>
+      <div class="verdict v-yes">&#10003; Use this</div>
+    </div>
+
+    <div class="stone warn">
+      <svg width="46" height="46" viewBox="0 0 46 46" aria-hidden="true"><circle cx="23" cy="23" r="19" fill="#8DA84A"/><circle cx="23" cy="23" r="19" fill="none" stroke="#3A4149" stroke-width="1" opacity=".3"/><path d="M23 4v38M4 23h38" stroke="#FFFFFF" stroke-width=".7" opacity=".4"/><path d="M31 13l-9 9 6 12" stroke="#3A4149" stroke-width="1.4" fill="none" opacity=".45"/></svg>
+      <div class="smonth">August &middot; default</div>
+      <div class="sname">Peridot</div>
+      <div class="shard">Mohs 6.5&ndash;7 &middot; scratches</div>
+      <div class="verdict v-no">&#9888; Protect or skip</div>
+    </div>
+
+    <div class="stone warn">
+      <svg width="46" height="46" viewBox="0 0 46 46" aria-hidden="true"><circle cx="23" cy="23" r="19" fill="#DDE6E3"/><circle cx="23" cy="23" r="19" fill="none" stroke="#3A4149" stroke-width="1" opacity=".3"/><ellipse cx="17" cy="17" rx="6" ry="4" fill="#C4707F" opacity=".38" transform="rotate(-30 17 17)"/><ellipse cx="28" cy="26" rx="7" ry="4" fill="#4F7A5E" opacity=".34" transform="rotate(22 28 26)"/><ellipse cx="20" cy="31" rx="5" ry="3" fill="#B89240" opacity=".38"/><path d="M14 32c6-3 12-9 18-11" stroke="#8A9099" stroke-width="1.1" fill="none" opacity=".6"/></svg>
+      <div class="smonth">October &middot; default</div>
+      <div class="sname">Opal</div>
+      <div class="shard">Mohs 5.5&ndash;6.5 &middot; fragile</div>
+      <div class="verdict v-no">&#9888; Protect or skip</div>
+    </div>
+  </div>
+
+  <figure style="margin-top:20px">
+    <svg width="310" height="150" viewBox="0 0 310 150" role="img" aria-label="Hardness scale showing opal, peridot, tourmaline, spinel and diamond against the hardness of household dust">
+      <text x="8" y="14" font-size="10" fill="#7A6148" font-family="system-ui" letter-spacing="1.4">MOHS HARDNESS &middot; SCRATCH RESISTANCE</text>
+      <!-- axis -->
+      <line x1="8" y1="128" x2="302" y2="128" stroke="#8A9099" stroke-width="1"/>
+      <g font-size="9" fill="#8A9099" font-family="system-ui" text-anchor="middle">
+        <text x="8" y="142">5</text><text x="66.8" y="142">6</text><text x="125.6" y="142">7</text>
+        <text x="184.4" y="142">8</text><text x="243.2" y="142">9</text><text x="302" y="142">10</text>
+      </g>
+      <!-- dust line at 7 -->
+      <line x1="125.6" y1="24" x2="125.6" y2="128" stroke="#B89240" stroke-width="1.6" stroke-dasharray="4 3"/>
+      <text x="130" y="32" font-size="9.5" fill="#B89240" font-family="system-ui" font-weight="600">household dust &asymp; 7</text>
+      <!-- bars -->
+      <g paint-order="stroke" stroke="#F4F2EE" stroke-width="3.4" stroke-linejoin="round">
+      <rect x="8" y="42" width="88.2" height="13" fill="#DDE6E3" stroke="#8A9099" stroke-width=".8"/>
+      <text x="101" y="52.5" font-size="10" fill="#3A4149" font-family="system-ui">Opal 5.5&ndash;6.5</text>
+      <rect x="66.8" y="61" width="58.8" height="13" fill="#8DA84A" stroke="none"/>
+      <text x="130" y="71.5" font-size="10" fill="#3A4149" font-family="system-ui">Peridot 6.5&ndash;7</text>
+      <rect x="125.6" y="80" width="29.4" height="13" fill="#C4707F" stroke="none"/>
+      <text x="159" y="90.5" font-size="10" fill="#3A4149" font-family="system-ui">Tourmaline 7&ndash;7.5</text>
+      <rect x="125.6" y="99" width="58.8" height="13" fill="#4F7A5E" stroke="none"/>
+      <text x="188" y="109.5" font-size="10" fill="#3A4149" font-family="system-ui">Spinel 8</text>
+      <circle cx="302" cy="118" r="4.5" fill="#3B5F7A" stroke="none"/>
+      <text x="252" y="121.5" font-size="10" fill="#3B5F7A" font-family="system-ui" text-anchor="end">Diamond 10</text>
+      </g>
+    </svg>
+    <figcaption>Anything left of the dashed line gets slowly sanded by ordinary dust, which is roughly a 7. That is the entire argument in one picture.</figcaption>
+  </figure>
+
+  <div class="flag"><b>Half moons make this non-negotiable.</b> A half moon has two square corners where the straight edge meets the curve, and corners are where stones chip. This cut punishes a soft gem far harder than a little round accent would. Spinel at Mohs 8 with no cleavage plane is close to the ideal material for it. Opal in a half moon, with points, on a hand, is asking for trouble.</div>
+
+  <div class="note"><b>You are not cheating the symbolism.</b> Spinel became an official August birthstone in 2016 and tourmaline has always been one of October's two. If she insists on true peridot or opal, that is a legitimate call, but do it as a bezel-set round tucked somewhere protected, never as a half moon, and expect to replace it once or twice over a lifetime.</div>
+</section>
+
+<!-- ============ 4 · LAYOUTS ============ -->
+<section id="layouts">
+  <p class="num">04 &middot; The design</p>
+  <h2>Half moons, and why they help</h2>
+  <p class="lede">Her latest note settles it: big stone as the hero, quiet band, birthstones as half moons on either side. That is a three-stone ring, and it solves a problem you did not know you had.</p>
+
+  <figure>
+    <svg width="300" height="196" viewBox="0 0 300 196" role="img" aria-label="Anatomy of a half moon side stone flanking an oval diamond">
+      <!-- left half moon -->
+      <path d="M112 70 L112 126 A 28 28 0 0 1 112 70 Z" fill="#4F7A5E" stroke="#3A4149" stroke-width="1.4"/>
+      <path d="M110 98 L84 98 M110 82 L92 86 M110 114 L92 110" stroke="#FFF" stroke-width=".9" opacity=".45"/>
+      <!-- right half moon -->
+      <path d="M188 70 L188 126 A 28 28 0 0 0 188 70 Z" fill="#C4707F" stroke="#3A4149" stroke-width="1.4"/>
+      <path d="M190 98 L216 98 M190 82 L208 86 M190 114 L208 110" stroke="#FFF" stroke-width=".9" opacity=".48"/>
+      <!-- center oval -->
+      <ellipse cx="150" cy="98" rx="36" ry="53" fill="#EEF5F8" stroke="#3B5F7A" stroke-width="2.4"/>
+      <path d="M150 45v106M114 98h72M126 66l48 64M174 66l-48 64" stroke="#B5CAD6" stroke-width="1"/>
+      <!-- corner markers -->
+      <circle cx="112" cy="70" r="6.5" fill="none" stroke="#B89240" stroke-width="1.8"/>
+      <circle cx="112" cy="126" r="6.5" fill="none" stroke="#B89240" stroke-width="1.8"/>
+      <circle cx="188" cy="70" r="6.5" fill="none" stroke="#B89240" stroke-width="1.8"/>
+      <circle cx="188" cy="126" r="6.5" fill="none" stroke="#B89240" stroke-width="1.8"/>
+      <!-- labels -->
+      <text x="8" y="20" font-size="10" fill="#7A6148" font-family="system-ui" letter-spacing="1.3">HALF MOON &middot; ALSO CALLED A LUNETTE</text>
+      <text x="8" y="171" font-size="10.5" fill="#4F7A5E" font-family="system-ui" font-weight="600">Spinel &middot; his</text>
+      <text x="292" y="171" font-size="10.5" fill="#C4707F" font-family="system-ui" font-weight="600" text-anchor="end">Tourmaline &middot; hers</text>
+      <text x="150" y="171" font-size="10.5" fill="#3B5F7A" font-family="system-ui" font-weight="600" text-anchor="middle">the hero</text>
+      <text x="150" y="189" font-size="9.5" fill="#B89240" font-family="system-ui" text-anchor="middle">circled corners = where a soft stone chips</text>
+    </svg>
+    <figcaption>The straight edge nestles flush against the oval, the curve runs outward. Both stones have to be cut as a mirror-matched pair, identical in outline and depth, or the eye catches the mismatch instantly.</figcaption>
+  </figure>
+
+  <div class="note"><b>The part that saves you money.</b> Half moons widen the whole top of the ring, so the piece reads noticeably larger across the finger than a bare solitaire of the same carat weight. That means a 1.2 ct oval with half moons has more presence than a 1.5 ct oval sitting alone, at several hundred dollars less. She asked for the center stone to dominate. This is how you get that without buying a bigger stone.</div>
+
+  <p class="lede" style="margin-top:26px">Three ways to handle the two colors. Tap the one you want.</p>
+  <p class="picked" id="picked">Nothing picked yet.</p>
+
+  <button class="opt" data-name="His side, her side" data-line="a green spinel half moon on one side and a pink tourmaline half moon on the other" aria-pressed="false">
+    <div class="opt-top">
+      <svg width="76" height="76" viewBox="0 0 180 180" aria-hidden="true">
+        <circle cx="90" cy="90" r="58" fill="none" stroke="#8A9099" stroke-width="9"/>
+        <path d="M67 72 L67 108 A 18 18 0 0 1 67 72 Z" fill="#4F7A5E" stroke="#3A4149" stroke-width="1"/>
+        <path d="M113 72 L113 108 A 18 18 0 0 0 113 72 Z" fill="#C4707F" stroke="#3A4149" stroke-width="1"/>
+        <ellipse cx="90" cy="90" rx="24" ry="33" fill="#EEF5F8" stroke="#3B5F7A" stroke-width="2.2"/>
+        <path d="M90 57v66M66 90h48M74 68l32 44M106 68l-32 44" stroke="#B5CAD6" stroke-width="1"/>
+      </svg>
+      <div><p class="opt-ttl">One of each</p><span class="opt-tag">Recommended</span></div>
+    </div>
+    <div class="opt-body">His stone on one side, hers on the other, the diamond between them. The shapes match perfectly, the colors do not, and that asymmetry is the entire point. It is the only version where the ring says something specific rather than just looking nice.
+      <span class="opt-cost">Approx $4,600</span></div>
+  </button>
+
+  <button class="opt" data-name="Matched pair, hidden partner" data-line="matched green spinel half moons flanking the oval, with her tourmaline hidden beneath it" aria-pressed="false">
+    <div class="opt-top">
+      <svg width="76" height="76" viewBox="0 0 180 180" aria-hidden="true">
+        <circle cx="90" cy="90" r="58" fill="none" stroke="#8A9099" stroke-width="9"/>
+        <path d="M67 72 L67 108 A 18 18 0 0 1 67 72 Z" fill="#4F7A5E" stroke="#3A4149" stroke-width="1"/>
+        <path d="M113 72 L113 108 A 18 18 0 0 0 113 72 Z" fill="#4F7A5E" stroke="#3A4149" stroke-width="1"/>
+        <circle cx="90" cy="108" r="7.5" fill="#C4707F" opacity=".6" stroke="#3A4149" stroke-width="1" stroke-dasharray="3 2"/>
+        <ellipse cx="90" cy="90" rx="24" ry="33" fill="#EEF5F8" stroke="#3B5F7A" stroke-width="2.2"/>
+        <path d="M90 57v66M66 90h48M74 68l32 44M106 68l-32 44" stroke="#B5CAD6" stroke-width="1"/>
+      </svg>
+      <div><p class="opt-ttl">Matched pair, hidden partner</p><span class="opt-tag">Most symmetrical</span></div>
+    </div>
+    <div class="opt-body">Two identical green half moons flanking the oval, with her tourmaline set underneath the center stone where only she sees it. Reads cleaner and more classical from across a room, and keeps a private detail in reserve.
+      <span class="opt-cost">Approx $4,400</span></div>
+  </button>
+
+  <button class="opt" data-name="Diamond half moons" data-line="diamond half moons flanking the oval and both birthstones set beneath it" aria-pressed="false">
+    <div class="opt-top">
+      <svg width="76" height="76" viewBox="0 0 180 180" aria-hidden="true">
+        <circle cx="90" cy="90" r="58" fill="none" stroke="#8A9099" stroke-width="9"/>
+        <path d="M67 72 L67 108 A 18 18 0 0 1 67 72 Z" fill="#EEF5F8" stroke="#3B5F7A" stroke-width="1.4"/>
+        <path d="M113 72 L113 108 A 18 18 0 0 0 113 72 Z" fill="#EEF5F8" stroke="#3B5F7A" stroke-width="1.4"/>
+        <circle cx="80" cy="108" r="6.5" fill="#4F7A5E" opacity=".6" stroke="#3A4149" stroke-width="1" stroke-dasharray="3 2"/>
+        <circle cx="100" cy="108" r="6.5" fill="#C4707F" opacity=".6" stroke="#3A4149" stroke-width="1" stroke-dasharray="3 2"/>
+        <ellipse cx="90" cy="90" rx="24" ry="33" fill="#EEF5F8" stroke="#3B5F7A" stroke-width="2.2"/>
+        <path d="M90 57v66M66 90h48M74 68l32 44M106 68l-32 44" stroke="#B5CAD6" stroke-width="1"/>
+      </svg>
+      <div><p class="opt-ttl">Diamond half moons</p><span class="opt-tag">The fallback</span></div>
+    </div>
+    <div class="opt-body">Half moons in lab diamond, which are a stocked catalog item in matched pairs, with both birthstones tucked underneath. Keep this in your pocket: if a shop quotes you six weeks and a painful number to custom-cut colored half moons, this gets you the same silhouette on schedule.
+      <span class="opt-cost">Approx $4,100</span></div>
+  </button>
+
+  <div class="flag"><b>The sourcing catch, ask about it early.</b> Half moons are overwhelmingly a diamond product. Matched pairs in diamond sit in wholesalers' inventory in every size. Matched pairs in spinel and tourmaline generally do not, so a cutter has to make them, and the straight edge has to be cut to your specific oval's dimensions. That is real lapidary work: more money, more weeks, and a shorter list of shops that can actually do it. Get it quoted before you fall in love with it.</div>
+
+  <div class="note"><b>Keep the side stones small.</b> Half moons are commonly sold anywhere from 0.20 to 1.00 carat each. At the top of that range they stop flanking the diamond and start competing with it, which is the opposite of what she asked for. Roughly 0.15 to 0.25 carat per side keeps the oval firmly the hero.</div>
+</section>
+
+<!-- ============ 5 · HARD NOS ============ -->
+<section id="nos">
+  <p class="num">05 &middot; Non-negotiable</p>
+  <h2>Five ways to get this wrong</h2>
+  <p class="lede">If a jeweler steers you toward any of these, they are selling from their case instead of listening to you.</p>
+  <div class="no"><span class="x">&times;</span><div><b>No princess cut.</b> <span>She had one. She is over it. This is not an area for creative interpretation.</span></div></div>
+  <div class="no"><span class="x">&times;</span><div><b>No pav&eacute; running down the band.</b> <span>She looked at exactly that and said she was not a fan.</span></div></div>
+  <div class="no"><span class="x">&times;</span><div><b>No thin or delicate shank.</b> <span>She asked for a stronger band. Take her literally.</span></div></div>
+  <div class="no"><span class="x">&times;</span><div><b>No white gold instead of platinum.</b> <span>It looks the same on day one, needs replating every few years, and she named platinum herself.</span></div></div>
+  <div class="no"><span class="x">&times;</span><div><b>No opal or peridot sitting exposed.</b> <span>See the hardness chart. Protected setting or a harder stone.</span></div></div>
+</section>
+
+<!-- ============ 6 · BUDGET ============ -->
+<section id="budget">
+  <p class="num">06 &middot; The money</p>
+  <h2>Where the money goes</h2>
+  <p class="lede">Three of these five lines are estimates and are labeled as such. The other two come from current market pricing.</p>
+
+  <figure>
+    <svg width="300" height="226" viewBox="0 0 300 226" role="img" aria-label="Cost components of the half moon build shown against the typical price range">
+      <text x="6" y="13" font-size="10" fill="#7A6148" font-family="system-ui" letter-spacing="1.3">HALF MOON BUILD &middot; ONE OF EACH</text>
+      <rect x="6" y="28" width="48" height="32" fill="#3B5F7A"/>
+      <rect x="54" y="28" width="70.4" height="32" fill="#6B8FA8"/>
+      <rect x="124.4" y="28" width="22.4" height="32" fill="#7A6148"/>
+      <rect x="146.8" y="28" width="6.4" height="32" fill="#A0856A"/>
+      <text x="160" y="48" font-size="12" fill="#262B30" font-family="Georgia,serif">$4,600</text>
+      <!-- range track -->
+      <line x1="86" y1="84" x2="278" y2="84" stroke="#B89240" stroke-width="2"/>
+      <line x1="86" y1="77" x2="86" y2="91" stroke="#B89240" stroke-width="2"/>
+      <line x1="278" y1="77" x2="278" y2="91" stroke="#B89240" stroke-width="2"/>
+      <circle cx="153.2" cy="84" r="4.5" fill="#262B30"/>
+      <text x="86" y="104" font-size="10.5" fill="#B89240" font-family="system-ui" font-weight="600">$2,500</text>
+      <text x="278" y="104" font-size="10.5" fill="#B89240" font-family="system-ui" font-weight="600" text-anchor="end">$8,500</text>
+      <text x="6" y="122" font-size="10.5" fill="#545D66" font-family="system-ui">Dot marks this build. Bar shows where the money goes.</text>
+      <g font-size="10.5" font-family="system-ui" fill="#3A4149">
+        <rect x="6" y="140" width="11" height="11" fill="#3B5F7A"/><text x="23" y="149">Diamond, 1.2&ndash;1.3 ct lab oval</text>
+        <rect x="6" y="158" width="11" height="11" fill="#6B8FA8"/><text x="23" y="167">Platinum three-stone setting</text>
+        <rect x="6" y="176" width="11" height="11" fill="#7A6148"/><text x="23" y="185">Half moon pair, cut to order</text>
+        <rect x="6" y="194" width="11" height="11" fill="#A0856A"/><text x="23" y="203">Design fee</text>
+      </g>
+    </svg>
+    <figcaption>Rings in this design run roughly $2,500 to $8,500 depending on the diamond and how ambitious the side stones get. The colored half moons are the line that moved most. A custom-cut matched pair costs several times what round accent stones would have.</figcaption>
+  </figure>
+
+  <table>
+    <thead><tr><td>Line item</td><td class="n">Low</td><td class="n">High</td></tr></thead>
+    <tbody>
+      <tr><td>1.0 ct lab oval, G / VS2</td><td class="n">$900</td><td class="n">$1,200</td></tr>
+      <tr><td>Upsize to 1.2&ndash;1.3 ct <span class="est">est.</span></td><td class="n">+$200</td><td class="n">+$500</td></tr>
+      <tr><td>Platinum three-stone setting <span class="est">est.</span></td><td class="n">$1,700</td><td class="n">$2,800</td></tr>
+      <tr><td>Half moon pair, cut to order <span class="est">est.</span></td><td class="n">$400</td><td class="n">$1,200</td></tr>
+      <tr><td>CAD and design fee</td><td class="n">$250</td><td class="n">$750</td></tr>
+      <tr class="tot"><td>Projected total</td><td class="n">$3,450</td><td class="n">$6,450</td></tr>
+    </tbody>
+  </table>
+
+  <div class="note"><b>Most people land between $4,300 and $5,200.</b> Three levers if you want to come in lower: hold the oval at 1.2 ct rather than 1.5, since the half moons already buy you the visual size; keep the side stones at the small end, around 0.15 ct each; and ask whether the design fee comes off the final price, because many shops credit it in full and that is up to $750 back in your pocket. The diamond half moon fallback saves roughly $500 more and ships faster. Spending up instead mostly buys carat weight.</div>
+</section>
+
+<!-- ============ 7 · ASK ============ -->
+<section id="ask">
+  <p class="num">07 &middot; At the counter</p>
+  <h2>Eight questions, every shop</h2>
+  <p class="lede">Tap each one as you get an answer. Ask all eight at every shop and the differences between them get obvious fast.</p>
+  <div id="asklist">
+    <button class="ask" aria-pressed="false"><span class="box"><svg width="13" height="10" viewBox="0 0 13 10"><path d="M1 5l4 4 7-8" stroke="#FFF" stroke-width="2.2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="asktxt">Is the design fee credited toward the final purchase?</span></button>
+    <button class="ask" aria-pressed="false"><span class="box"><svg width="13" height="10" viewBox="0 0 13 10"><path d="M1 5l4 4 7-8" stroke="#FFF" stroke-width="2.2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="asktxt">What is the total timeline from CAD approval to delivery?</span></button>
+    <button class="ask" aria-pressed="false"><span class="box"><svg width="13" height="10" viewBox="0 0 13 10"><path d="M1 5l4 4 7-8" stroke="#FFF" stroke-width="2.2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="asktxt">Can I see the loose oval on video, face-up, before you set it?</span></button>
+    <button class="ask" aria-pressed="false"><span class="box"><svg width="13" height="10" viewBox="0 0 13 10"><path d="M1 5l4 4 7-8" stroke="#FFF" stroke-width="2.2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="asktxt">Can you cut matched half moons in spinel and tourmaline? What does that add in cost and weeks?</span></button>
+    <button class="ask" aria-pressed="false"><span class="box"><svg width="13" height="10" viewBox="0 0 13 10"><path d="M1 5l4 4 7-8" stroke="#FFF" stroke-width="2.2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="asktxt">Are the spinel and tourmaline natural and untreated? In writing.</span></button>
+    <button class="ask" aria-pressed="false"><span class="box"><svg width="13" height="10" viewBox="0 0 13 10"><path d="M1 5l4 4 7-8" stroke="#FFF" stroke-width="2.2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="asktxt">What does the warranty cover, and does sourcing my own stone void it?</span></button>
+    <button class="ask" aria-pressed="false"><span class="box"><svg width="13" height="10" viewBox="0 0 13 10"><path d="M1 5l4 4 7-8" stroke="#FFF" stroke-width="2.2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="asktxt">Free resizing and prong inspection, and for how long?</span></button>
+    <button class="ask" aria-pressed="false"><span class="box"><svg width="13" height="10" viewBox="0 0 13 10"><path d="M1 5l4 4 7-8" stroke="#FFF" stroke-width="2.2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="asktxt">Is an appraisal document included for insurance?</span></button>
+  </div>
+  <div class="note" style="margin-top:20px"><b>Question three is the filter.</b> A shop that cuts colored stones answers it immediately, with a number and a timeline. A shop that only sells diamonds gets vague and steers you toward diamond half moons. Neither answer is wrong, but it tells you in thirty seconds which kind of shop you are standing in.</div>
+</section>
+
+<!-- ============ 8 · SHOPS ============ -->
+<section id="shops">
+  <p class="num">08 &middot; Where to buy</p>
+  <h2>Six places to start</h2>
+  <p class="lede">Get quotes from three. It costs nothing and the spread will surprise you.</p>
+  <a class="shop" href="https://rusticandmain.com" target="_blank" rel="noopener"><b>Rustic and Main</b><span>Has already built oval centers with hidden birthstones underneath. Closest match to Layout A.</span><span class="url">rusticandmain.com</span></a>
+  <a class="shop" href="https://www.taylorcustomrings.com" target="_blank" rel="noopener"><b>Taylor Custom Rings</b><span>Deep oval program, stones certified through IGI, GIA, or GCAL.</span><span class="url">taylorcustomrings.com</span></a>
+  <a class="shop" href="https://stagheaddesigns.com" target="_blank" rel="noopener"><b>Staghead Designs</b><span>Colored-stone custom work, handmade in the USA. Comfortable outside plain diamonds.</span><span class="url">stagheaddesigns.com</span></a>
+  <a class="shop" href="https://www.brilliantearth.com/engagement-rings/oval/" target="_blank" rel="noopener"><b>Brilliant Earth</b><span>Good for sourcing the oval itself, lab or natural, with the specs filtered.</span><span class="url">brilliantearth.com</span></a>
+  <a class="shop" href="https://www.stonealgo.com/diamond-prices/1-carat-oval-cut-diamond-prices/" target="_blank" rel="noopener"><b>StoneAlgo</b><span>Live pricing data. Check any quote against it before signing anything.</span><span class="url">stonealgo.com</span></a>
+  <div class="shop" style="border-bottom:0"><b>A local GIA-graduate bench jeweler</b><span>Lowest design fee, and the only way to see the green and the pink in person. Colored stones photograph badly. Go look at them.</span></div>
+</section>
+
+<div class="summary">
+  <h2>The whole thing in one breath</h2>
+  <p class="big" id="summaryline">A 1.2 carat lab-grown oval diamond, G color, VS2, on a plain solid platinum band, flanked by two half moons cut as a matched pair: green spinel on his side, pink tourmaline on hers.</p>
+  <p style="margin-top:16px">Roughly $4,600, in a design that runs $2,500 to $8,500 depending on the stone. Six to ten weeks, because someone has to cut those half moons. Do not start this in December and expect it in December.</p>
+</div>
+
+<footer>
+  <b>Sources.</b> Diamond pricing from Washington Diamond's 1 Carat Oval Diamond Price Guide (April 2026 market data) and StoneAlgo's live 1 ct oval index. Setting and platinum premium from Mervis Diamond Importers, 1 Carat Oval Diamond Ring Cost Guide 2026. Custom process, design fees, and timeline from La Bijouterie and JewelryThis. Gemstone hardness from GIA, Brilliant Earth, and Aquamarise.<br><br>
+  <b>Note.</b> Lines marked "est." are informed ranges, not quotes. Diamond and gemstone markets move; confirm every figure with the jeweler at the time of purchase. Ring diagrams are schematic, drawn to show stone placement, not to scale. This is a personal buying guide and not an appraisal.
+</footer>
+
+</div>
+
+<script>
+(function(){
+  var opts = document.querySelectorAll('.opt');
+  var picked = document.getElementById('picked');
+  var summary = document.getElementById('summaryline');
+  var baseSummary = summary.innerHTML;
+
+  opts.forEach(function(btn){
+    btn.addEventListener('click', function(){
+      var on = btn.getAttribute('aria-pressed') === 'true';
+      opts.forEach(function(o){ o.setAttribute('aria-pressed','false'); });
+      if(on){
+        picked.textContent = 'Nothing picked yet.';
+        summary.innerHTML = baseSummary;
+        return;
+      }
+      btn.setAttribute('aria-pressed','true');
+      picked.innerHTML = 'Your pick: <b>' + btn.dataset.name + '</b>';
+      summary.innerHTML = 'A 1.2 carat lab-grown oval diamond, G color, VS2, on a plain solid platinum band, with ' + btn.dataset.line + '.';
+    });
+  });
+
+  document.querySelectorAll('.ask').forEach(function(a){
+    a.addEventListener('click', function(){
+      a.setAttribute('aria-pressed', a.getAttribute('aria-pressed') === 'true' ? 'false' : 'true');
+    });
+  });
+})();
+</script>
+</body>
+</html>
