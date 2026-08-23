@@ -40,19 +40,30 @@
   .chip.hot{background:var(--yellow-dark); border-color:var(--yellow-dark); color:var(--char-dark); font-weight:600;}
 
   /* ---------- nav ---------- */
-  nav{position:sticky; top:0; z-index:20; background:rgba(255,255,255,.96);
-    backdrop-filter:saturate(180%) blur(12px);
-    border-bottom:1px solid var(--blue-pale); padding:9px 0;}
-  .navscroll{display:flex; gap:6px; overflow-x:auto; padding:0 22px;
+  nav{position:sticky; top:0; z-index:20; background:var(--white);
+    border-bottom:2px solid var(--blue-dark); padding:0 0 9px;
+    box-shadow:0 3px 10px rgba(38,43,48,.07);}
+  .navlabel{display:flex; align-items:center; gap:6px;
+    font-size:10px; letter-spacing:1.8px; text-transform:uppercase;
+    color:var(--brown-dark); font-weight:700; padding:9px 22px 7px;}
+  .navlabel svg{opacity:.75;}
+  .navwrap{position:relative;}
+  .navwrap:after{content:""; position:absolute; top:0; right:0; width:34px; height:100%;
+    background:linear-gradient(to right, rgba(255,255,255,0), var(--white) 78%);
+    pointer-events:none;}
+  .navscroll{display:flex; gap:7px; overflow-x:auto; padding:2px 22px 4px;
     scrollbar-width:none; -webkit-overflow-scrolling:touch;}
   .navscroll::-webkit-scrollbar{display:none;}
-  .navscroll a{flex:0 0 auto; font-size:11.5px; letter-spacing:.9px; text-transform:uppercase;
-    color:var(--char-light); text-decoration:none; padding:7px 11px;
-    border:1px solid var(--blue-pale); border-radius:2px; background:var(--white);}
-  .navscroll a:active{background:var(--blue-pale); color:var(--blue-dark);}
+  .navscroll a{flex:0 0 auto; font-size:12.5px; font-weight:600; letter-spacing:.4px;
+    color:var(--blue-dark); text-decoration:none; padding:9px 14px;
+    border:1.5px solid var(--blue-light); border-radius:20px; background:var(--white);
+    white-space:nowrap; transition:background .15s, color .15s, border-color .15s;}
+  .navscroll a:active{background:var(--blue-pale);}
+  .navscroll a.active{background:var(--blue-dark); border-color:var(--blue-dark); color:var(--white);}
+  .navscroll a:focus-visible{outline:3px solid var(--blue-mid); outline-offset:2px;}
 
   /* ---------- sections ---------- */
-  section{padding:34px 22px; border-bottom:1px solid var(--blue-pale); scroll-margin-top:52px;}
+  section{padding:34px 22px; border-bottom:1px solid var(--blue-pale); scroll-margin-top:96px;}
   .num{font-size:10.5px; letter-spacing:2.2px; text-transform:uppercase;
     color:var(--brown-dark); margin:0 0 7px; font-weight:600;}
   h2{font-family:Georgia,serif; font-weight:400; font-size:25px; line-height:1.18;
@@ -183,7 +194,11 @@
 </header>
 
 <nav>
-  <div class="navscroll">
+  <div class="navlabel">
+    <svg width="13" height="13" viewBox="0 0 13 13" aria-hidden="true"><path d="M2 6.5h9M7.5 3l3.5 3.5L7.5 10" stroke="#7A6148" stroke-width="1.8" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    Tap to jump &middot; swipe for more
+  </div>
+  <div class="navwrap"><div class="navscroll">
     <a href="#asked">Her brief</a>
     <a href="#stone">The diamond</a>
     <a href="#gems">The two stones</a>
@@ -193,7 +208,7 @@
     <a href="#ask">Ask the jeweler</a>
     <a href="#shops">Where to buy</a>
     <a href="#downloads">Print &amp; PDF</a>
-  </div>
+  </div></div>
 </nav>
 
 <!-- ============ 1 · HER BRIEF ============ -->
@@ -574,6 +589,27 @@
       summary.innerHTML = 'A 1.2 carat lab-grown oval diamond, G color, VS2, on a plain solid platinum band, with ' + btn.dataset.line + '.';
     });
   });
+
+  // highlight the tab for whichever section is on screen
+  var links = [].slice.call(document.querySelectorAll('.navscroll a'));
+  var strip = document.querySelector('.navscroll');
+  var secs  = links.map(function(a){ return document.querySelector(a.getAttribute('href')); });
+  var current = null;
+  function sync(){
+    var y = window.scrollY + 130, idx = 0;
+    for (var i = 0; i < secs.length; i++){ if (secs[i] && secs[i].offsetTop <= y) idx = i; }
+    if (idx === current) return;
+    current = idx;
+    links.forEach(function(a,i){ a.classList.toggle('active', i === idx); });
+    var a = links[idx];
+    if (a) strip.scrollTo({ left: a.offsetLeft - 22, behavior: 'smooth' });
+  }
+  var tick = false;
+  window.addEventListener('scroll', function(){
+    if (tick) return; tick = true;
+    requestAnimationFrame(function(){ sync(); tick = false; });
+  }, { passive: true });
+  sync();
 
   document.querySelectorAll('.ask').forEach(function(a){
     a.addEventListener('click', function(){
